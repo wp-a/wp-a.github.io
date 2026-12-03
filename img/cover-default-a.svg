@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#101f42"/>
+      <stop offset="1" stop-color="#1d3a8a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.18" r="0.7">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#93c5fd" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <rect width="1200" height="760" fill="url(#glow)"/>
+  <rect width="1200" height="760" fill="url(#dots)"/>
+  <g fill="none" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.6">
+    <path d="M-40 585 C 260 505, 470 665, 720 560 S 1130 470, 1260 520"/>
+    <path d="M-40 630 C 280 550, 500 705, 740 605 S 1140 520, 1260 570" stroke-opacity="0.22"/>
+    <path d="M-40 675 C 300 600, 520 745, 760 650 S 1150 570, 1260 620" stroke-opacity="0.12"/>
+  </g>
+  <circle cx="905" cy="205" r="130" fill="none" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="1.4"/>
+  <circle cx="905" cy="205" r="86" fill="none" stroke="#93c5fd" stroke-opacity="0.2" stroke-width="1.2"/>
+  <circle cx="905" cy="205" r="42" fill="none" stroke="#d9a441" stroke-opacity="0.55" stroke-width="1.6"/>
+  <circle cx="905" cy="205" r="5" fill="#d9a441" fill-opacity="0.9"/>
+  <circle cx="1035" cy="205" r="4" fill="#93c5fd" fill-opacity="0.75"/>
+  <circle cx="905" cy="119" r="3" fill="#93c5fd" fill-opacity="0.6"/>
+</svg>

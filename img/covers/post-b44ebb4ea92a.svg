@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Agentic RL：vLLM 参数配置、显存分析与性能调优（max_num_batched_tokens）">
+  <defs>
+    <linearGradient id="wpb44ebb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060c1b"/>
+      <stop offset="52%" stop-color="#0c1b3a"/>
+      <stop offset="100%" stop-color="#122957"/>
+    </linearGradient>
+    <radialGradient id="wpb44ebb-glow-a" cx="0.82" cy="0.22" r="0.62">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wpb44ebb-glow-b" cx="0.14" cy="0.86" r="0.52">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wpb44ebb-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Substrate & lighting -->
+  <rect width="1200" height="720" fill="url(#wpb44ebb-bg)"/>
+  <rect width="1200" height="720" fill="url(#wpb44ebb-glow-a)"/>
+  <rect width="1200" height="720" fill="url(#wpb44ebb-glow-b)"/>
+  
+    <pattern id="wpb44ebb-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.35" fill="#93c5fd" fill-opacity="0.13"/>
+    </pattern>
+    <rect width="1200" height="720" fill="url(#wpb44ebb-dots)"/>
+
+  <!-- Precision plate frame & corner ticks -->
+  <rect x="28" y="28" width="1144" height="664" rx="18" fill="none" stroke="#93c5fd" stroke-opacity="0.14" stroke-width="1.2"/>
+  <g stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.8" fill="none">
+    <path d="M 46 28 H 28 V 46"/>
+    <path d="M 1154 28 H 1172 V 46"/>
+    <path d="M 46 692 H 28 V 674"/>
+    <path d="M 1154 692 H 1172 V 674"/>
+  </g>
+
+  <!-- Right scientific visual plate -->
+  <g><path d="M 790 218 C 790 264, 865 264, 865 310" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/><path d="M 960 344 C 960 390, 880 390, 880 436" fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2"/><path d="M 1030 436 C 1072 390, 1072 260, 1020 218" fill="none" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="5 5"/><rect x="692" y="158" width="424" height="86" rx="14" fill="rgba(15, 23, 42, 0.56)" stroke="#93c5fd" stroke-opacity="0.18" stroke-width="1.3"/><text x="712" y="182" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.4">ROLLOUT</text><rect x="712" y="198" width="58" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><rect x="784" y="198" width="72" height="28" rx="6" fill="#38bdf8" fill-opacity="0.78"/><rect x="870" y="198" width="48" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><rect x="932" y="198" width="66" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><circle cx="1090" cy="212" r="5" fill="#38bdf8" fill-opacity="0.9"/><rect x="692" y="284" width="424" height="86" rx="14" fill="rgba(15, 23, 42, 0.56)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/><text x="712" y="308" fill="#38bdf8" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.4">TOOL / ENV</text><rect x="712" y="324" width="44" height="28" rx="6" fill="#f59e0b" fill-opacity="0.78"/><rect x="770" y="324" width="86" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><rect x="870" y="324" width="62" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><rect x="946" y="324" width="50" height="28" rx="6" fill="#f59e0b" fill-opacity="0.78"/><circle cx="1090" cy="338" r="5" fill="#f59e0b" fill-opacity="0.9"/><rect x="692" y="410" width="424" height="86" rx="14" fill="rgba(15, 23, 42, 0.56)" stroke="#93c5fd" stroke-opacity="0.18" stroke-width="1.3"/><text x="712" y="434" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.4">TRAINER</text><rect x="712" y="450" width="76" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><rect x="802" y="450" width="56" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><rect x="872" y="450" width="70" height="28" rx="6" fill="#38bdf8" fill-opacity="0.78"/><rect x="956" y="450" width="44" height="28" rx="6" fill="#334155" fill-opacity="0.58"/><circle cx="1090" cy="464" r="5" fill="#38bdf8" fill-opacity="0.9"/></g>
+
+  <!-- Top category / series pill -->
+  <g>
+    <rect x="80" y="88" width="325" height="40" rx="20" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.44" stroke-width="1.3"/>
+    <circle cx="104" cy="108" r="5" fill="#f59e0b"/>
+    <text x="122" y="114" fill="#60a5fa" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.6">AGENTIC RL · INFRA</text>
+  </g>
+
+  <!-- Distilled editorial headline & subtitle -->
+  <text x="80" y="244" fill="#f8fafc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.4">vLLM 参数配置、显存分</text>
+  <text x="80" y="300" fill="#f8fafc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.4">析与性能调优</text>
+  <text x="80" y="378" fill="#94a3b8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="500">max_num_batched_tokens</text>
+
+  <!-- Formula / technical invariant chip -->
+  <g>
+    <rect x="80" y="452" width="526" height="52" rx="10" fill="rgba(15, 23, 42, 0.72)" stroke="#93c5fd" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="80" y="452" width="4" height="52" rx="2" fill="#f59e0b"/>
+    <text x="102" y="484" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">KV Cache · max_num_batched_tokens · Tuning</text>
+  </g>
+
+  <!-- Footer strip -->
+  <line x1="80" y1="600" x2="1120" y2="600" stroke="#93c5fd" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="80" y="642" fill="#e2e8f0" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="2.2">WPIRONMAN</text>
+  <text x="206" y="642" fill="#64748b" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="1.4">/  AGENTIC RL NOTES</text>
+  <text x="1120" y="642" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="1.4" text-anchor="end">2026 · 02</text>
+</svg>

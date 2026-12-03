@@ -1,0 +1,982 @@
+[
+  {
+    "venueAbbreviation": "ICLR",
+    "venueName": "International Conference on Learning Representations",
+    "venueType": "conference",
+    "paperCount": 42,
+    "directionRatios": [
+      {
+        "name": "RL",
+        "count": 19,
+        "ratio": 0.4524
+      },
+      {
+        "name": "LLM",
+        "count": 17,
+        "ratio": 0.4048
+      },
+      {
+        "name": "RAG",
+        "count": 13,
+        "ratio": 0.3095
+      },
+      {
+        "name": "CV",
+        "count": 9,
+        "ratio": 0.2143
+      },
+      {
+        "name": "Agent",
+        "count": 7,
+        "ratio": 0.1667
+      },
+      {
+        "name": "Reasoning",
+        "count": 6,
+        "ratio": 0.1429
+      },
+      {
+        "name": "Robotics",
+        "count": 6,
+        "ratio": 0.1429
+      },
+      {
+        "name": "Security",
+        "count": 4,
+        "ratio": 0.0952
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Code Intelligence",
+        "count": 18,
+        "ratio": 0.4286
+      },
+      {
+        "name": "Reasoning Benchmark",
+        "count": 18,
+        "ratio": 0.4286
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 13,
+        "ratio": 0.3095
+      },
+      {
+        "name": "Post-Training",
+        "count": 11,
+        "ratio": 0.2619
+      },
+      {
+        "name": "Video Understanding",
+        "count": 7,
+        "ratio": 0.1667
+      },
+      {
+        "name": "Long Context",
+        "count": 4,
+        "ratio": 0.0952
+      },
+      {
+        "name": "Model Compression",
+        "count": 2,
+        "ratio": 0.0476
+      },
+      {
+        "name": "Multi-Agent",
+        "count": 2,
+        "ratio": 0.0476
+      },
+      {
+        "name": "Agent Planning",
+        "count": 1,
+        "ratio": 0.0238
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenReview": 35,
+      "OpenAlex": 5,
+      "arXiv": 2
+    },
+    "stageBreakdown": {
+      "accepted": 19,
+      "under_review": 18,
+      "published": 5
+    }
+  },
+  {
+    "venueAbbreviation": "CVPR",
+    "venueName": "IEEE/CVF Computer Vision and Pattern Recognition Conference",
+    "venueType": "conference",
+    "paperCount": 38,
+    "directionRatios": [
+      {
+        "name": "CV",
+        "count": 28,
+        "ratio": 0.7368
+      },
+      {
+        "name": "RAG",
+        "count": 16,
+        "ratio": 0.4211
+      },
+      {
+        "name": "RL",
+        "count": 16,
+        "ratio": 0.4211
+      },
+      {
+        "name": "LLM",
+        "count": 12,
+        "ratio": 0.3158
+      },
+      {
+        "name": "Robotics",
+        "count": 9,
+        "ratio": 0.2368
+      },
+      {
+        "name": "Security",
+        "count": 7,
+        "ratio": 0.1842
+      },
+      {
+        "name": "Reasoning",
+        "count": 5,
+        "ratio": 0.1316
+      },
+      {
+        "name": "Multimodal",
+        "count": 4,
+        "ratio": 0.1053
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Code Intelligence",
+        "count": 19,
+        "ratio": 0.5
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 16,
+        "ratio": 0.4211
+      },
+      {
+        "name": "Reasoning Benchmark",
+        "count": 14,
+        "ratio": 0.3684
+      },
+      {
+        "name": "Post-Training",
+        "count": 9,
+        "ratio": 0.2368
+      },
+      {
+        "name": "Long Context",
+        "count": 4,
+        "ratio": 0.1053
+      },
+      {
+        "name": "Model Compression",
+        "count": 3,
+        "ratio": 0.0789
+      },
+      {
+        "name": "Video Understanding",
+        "count": 2,
+        "ratio": 0.0526
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 28,
+      "GitHub Curated": 10
+    },
+    "stageBreakdown": {
+      "published": 28,
+      "accepted": 10
+    }
+  },
+  {
+    "venueAbbreviation": "ICML",
+    "venueName": "International Conference on Machine Learning",
+    "venueType": "conference",
+    "paperCount": 30,
+    "directionRatios": [
+      {
+        "name": "RL",
+        "count": 14,
+        "ratio": 0.4667
+      },
+      {
+        "name": "RAG",
+        "count": 8,
+        "ratio": 0.2667
+      },
+      {
+        "name": "Machine Learning",
+        "count": 7,
+        "ratio": 0.2333
+      },
+      {
+        "name": "Security",
+        "count": 6,
+        "ratio": 0.2
+      },
+      {
+        "name": "LLM",
+        "count": 5,
+        "ratio": 0.1667
+      },
+      {
+        "name": "CV",
+        "count": 4,
+        "ratio": 0.1333
+      },
+      {
+        "name": "Agent",
+        "count": 2,
+        "ratio": 0.0667
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 9,
+        "ratio": 0.3
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 8,
+        "ratio": 0.2667
+      },
+      {
+        "name": "Code Intelligence",
+        "count": 4,
+        "ratio": 0.1333
+      },
+      {
+        "name": "Post-Training",
+        "count": 1,
+        "ratio": 0.0333
+      },
+      {
+        "name": "Video Understanding",
+        "count": 1,
+        "ratio": 0.0333
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 28,
+      "arXiv": 2
+    },
+    "stageBreakdown": {
+      "published": 30
+    }
+  },
+  {
+    "venueAbbreviation": "IJCAI",
+    "venueName": "International Joint Conference on Artificial Intelligence",
+    "venueType": "conference",
+    "paperCount": 29,
+    "directionRatios": [
+      {
+        "name": "RL",
+        "count": 14,
+        "ratio": 0.4828
+      },
+      {
+        "name": "LLM",
+        "count": 11,
+        "ratio": 0.3793
+      },
+      {
+        "name": "RAG",
+        "count": 10,
+        "ratio": 0.3448
+      },
+      {
+        "name": "Machine Learning",
+        "count": 5,
+        "ratio": 0.1724
+      },
+      {
+        "name": "Reasoning",
+        "count": 5,
+        "ratio": 0.1724
+      },
+      {
+        "name": "Agent",
+        "count": 4,
+        "ratio": 0.1379
+      },
+      {
+        "name": "Multimodal",
+        "count": 3,
+        "ratio": 0.1034
+      },
+      {
+        "name": "Security",
+        "count": 3,
+        "ratio": 0.1034
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 11,
+        "ratio": 0.3793
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 10,
+        "ratio": 0.3448
+      },
+      {
+        "name": "Code Intelligence",
+        "count": 7,
+        "ratio": 0.2414
+      },
+      {
+        "name": "Post-Training",
+        "count": 5,
+        "ratio": 0.1724
+      },
+      {
+        "name": "Long Context",
+        "count": 3,
+        "ratio": 0.1034
+      },
+      {
+        "name": "Video Understanding",
+        "count": 3,
+        "ratio": 0.1034
+      },
+      {
+        "name": "Agent Planning",
+        "count": 2,
+        "ratio": 0.069
+      },
+      {
+        "name": "Model Compression",
+        "count": 1,
+        "ratio": 0.0345
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 28,
+      "arXiv": 1
+    },
+    "stageBreakdown": {
+      "published": 28,
+      "accepted": 1
+    }
+  },
+  {
+    "venueAbbreviation": "KDD",
+    "venueName": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+    "venueType": "conference",
+    "paperCount": 28,
+    "directionRatios": [
+      {
+        "name": "RL",
+        "count": 18,
+        "ratio": 0.6429
+      },
+      {
+        "name": "LLM",
+        "count": 12,
+        "ratio": 0.4286
+      },
+      {
+        "name": "RAG",
+        "count": 11,
+        "ratio": 0.3929
+      },
+      {
+        "name": "Security",
+        "count": 7,
+        "ratio": 0.25
+      },
+      {
+        "name": "Reasoning",
+        "count": 6,
+        "ratio": 0.2143
+      },
+      {
+        "name": "Agent",
+        "count": 4,
+        "ratio": 0.1429
+      },
+      {
+        "name": "NLP",
+        "count": 3,
+        "ratio": 0.1071
+      },
+      {
+        "name": "CV",
+        "count": 2,
+        "ratio": 0.0714
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 20,
+        "ratio": 0.7143
+      },
+      {
+        "name": "Code Intelligence",
+        "count": 12,
+        "ratio": 0.4286
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 11,
+        "ratio": 0.3929
+      },
+      {
+        "name": "Post-Training",
+        "count": 7,
+        "ratio": 0.25
+      },
+      {
+        "name": "Video Understanding",
+        "count": 2,
+        "ratio": 0.0714
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 28
+    },
+    "stageBreakdown": {
+      "published": 28
+    }
+  },
+  {
+    "venueAbbreviation": "NeurIPS",
+    "venueName": "Conference on Neural Information Processing Systems",
+    "venueType": "conference",
+    "paperCount": 12,
+    "directionRatios": [
+      {
+        "name": "RL",
+        "count": 9,
+        "ratio": 0.75
+      },
+      {
+        "name": "CV",
+        "count": 5,
+        "ratio": 0.4167
+      },
+      {
+        "name": "Robotics",
+        "count": 5,
+        "ratio": 0.4167
+      },
+      {
+        "name": "RAG",
+        "count": 3,
+        "ratio": 0.25
+      },
+      {
+        "name": "Security",
+        "count": 3,
+        "ratio": 0.25
+      },
+      {
+        "name": "LLM",
+        "count": 2,
+        "ratio": 0.1667
+      },
+      {
+        "name": "Agent",
+        "count": 1,
+        "ratio": 0.0833
+      },
+      {
+        "name": "Reasoning",
+        "count": 1,
+        "ratio": 0.0833
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Code Intelligence",
+        "count": 5,
+        "ratio": 0.4167
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 3,
+        "ratio": 0.25
+      },
+      {
+        "name": "Reasoning Benchmark",
+        "count": 2,
+        "ratio": 0.1667
+      },
+      {
+        "name": "Long Context",
+        "count": 1,
+        "ratio": 0.0833
+      }
+    ],
+    "sourceBreakdown": {
+      "arXiv": 7,
+      "OpenAlex": 5
+    },
+    "stageBreakdown": {
+      "accepted": 5,
+      "published": 5,
+      "under_review": 2
+    }
+  },
+  {
+    "venueAbbreviation": "AAAI",
+    "venueName": "AAAI Conference on Artificial Intelligence",
+    "venueType": "conference",
+    "paperCount": 7,
+    "directionRatios": [
+      {
+        "name": "RL",
+        "count": 4,
+        "ratio": 0.5714
+      },
+      {
+        "name": "RAG",
+        "count": 3,
+        "ratio": 0.4286
+      },
+      {
+        "name": "Robotics",
+        "count": 3,
+        "ratio": 0.4286
+      },
+      {
+        "name": "CV",
+        "count": 2,
+        "ratio": 0.2857
+      },
+      {
+        "name": "Agent",
+        "count": 1,
+        "ratio": 0.1429
+      },
+      {
+        "name": "Machine Learning",
+        "count": 1,
+        "ratio": 0.1429
+      },
+      {
+        "name": "NLP",
+        "count": 1,
+        "ratio": 0.1429
+      },
+      {
+        "name": "Reasoning",
+        "count": 1,
+        "ratio": 0.1429
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 5,
+        "ratio": 0.7143
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 3,
+        "ratio": 0.4286
+      },
+      {
+        "name": "Code Intelligence",
+        "count": 1,
+        "ratio": 0.1429
+      },
+      {
+        "name": "Video Understanding",
+        "count": 1,
+        "ratio": 0.1429
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 5,
+      "arXiv": 2
+    },
+    "stageBreakdown": {
+      "published": 5,
+      "accepted": 2
+    }
+  },
+  {
+    "venueAbbreviation": "ECCV",
+    "venueName": "European Conference on Computer Vision",
+    "venueType": "conference",
+    "paperCount": 6,
+    "directionRatios": [
+      {
+        "name": "Machine Learning",
+        "count": 3,
+        "ratio": 0.5
+      },
+      {
+        "name": "CV",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "RL",
+        "count": 1,
+        "ratio": 0.1667
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Code Intelligence",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "Reasoning Benchmark",
+        "count": 1,
+        "ratio": 0.1667
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 5,
+      "arXiv": 1
+    },
+    "stageBreakdown": {
+      "published": 5,
+      "under_review": 1
+    }
+  },
+  {
+    "venueAbbreviation": "EMNLP",
+    "venueName": "Conference on Empirical Methods in Natural Language Processing",
+    "venueType": "conference",
+    "paperCount": 6,
+    "directionRatios": [
+      {
+        "name": "LLM",
+        "count": 5,
+        "ratio": 0.8333
+      },
+      {
+        "name": "RL",
+        "count": 3,
+        "ratio": 0.5
+      },
+      {
+        "name": "Reasoning",
+        "count": 3,
+        "ratio": 0.5
+      },
+      {
+        "name": "Agent",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "CV",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "NLP",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "RAG",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "Robotics",
+        "count": 2,
+        "ratio": 0.3333
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 3,
+        "ratio": 0.5
+      },
+      {
+        "name": "Code Intelligence",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "Model Compression",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 2,
+        "ratio": 0.3333
+      },
+      {
+        "name": "Long Context",
+        "count": 1,
+        "ratio": 0.1667
+      },
+      {
+        "name": "Multi-Agent",
+        "count": 1,
+        "ratio": 0.1667
+      },
+      {
+        "name": "Post-Training",
+        "count": 1,
+        "ratio": 0.1667
+      },
+      {
+        "name": "Video Understanding",
+        "count": 1,
+        "ratio": 0.1667
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 5,
+      "arXiv": 1
+    },
+    "stageBreakdown": {
+      "published": 5,
+      "under_review": 1
+    }
+  },
+  {
+    "venueAbbreviation": "ACL",
+    "venueName": "Annual Meeting of the Association for Computational Linguistics",
+    "venueType": "conference",
+    "paperCount": 5,
+    "directionRatios": [
+      {
+        "name": "LLM",
+        "count": 5,
+        "ratio": 1
+      },
+      {
+        "name": "RAG",
+        "count": 3,
+        "ratio": 0.6
+      },
+      {
+        "name": "Reasoning",
+        "count": 3,
+        "ratio": 0.6
+      },
+      {
+        "name": "Security",
+        "count": 3,
+        "ratio": 0.6
+      },
+      {
+        "name": "Agent",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "CV",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "RL",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Multimodal",
+        "count": 1,
+        "ratio": 0.2
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 4,
+        "ratio": 0.8
+      },
+      {
+        "name": "Code Intelligence",
+        "count": 3,
+        "ratio": 0.6
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 3,
+        "ratio": 0.6
+      },
+      {
+        "name": "Agent Planning",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Model Compression",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Post-Training",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Multi-Agent",
+        "count": 1,
+        "ratio": 0.2
+      },
+      {
+        "name": "Tool Use",
+        "count": 1,
+        "ratio": 0.2
+      },
+      {
+        "name": "Video Understanding",
+        "count": 1,
+        "ratio": 0.2
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 5
+    },
+    "stageBreakdown": {
+      "published": 5
+    }
+  },
+  {
+    "venueAbbreviation": "ICCV",
+    "venueName": "International Conference on Computer Vision",
+    "venueType": "conference",
+    "paperCount": 5,
+    "directionRatios": [
+      {
+        "name": "CV",
+        "count": 4,
+        "ratio": 0.8
+      },
+      {
+        "name": "LLM",
+        "count": 3,
+        "ratio": 0.6
+      },
+      {
+        "name": "Security",
+        "count": 3,
+        "ratio": 0.6
+      },
+      {
+        "name": "RAG",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Agent",
+        "count": 1,
+        "ratio": 0.2
+      },
+      {
+        "name": "Multimodal",
+        "count": 1,
+        "ratio": 0.2
+      },
+      {
+        "name": "RL",
+        "count": 1,
+        "ratio": 0.2
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Long Context",
+        "count": 1,
+        "ratio": 0.2
+      },
+      {
+        "name": "Model Compression",
+        "count": 1,
+        "ratio": 0.2
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 5
+    },
+    "stageBreakdown": {
+      "published": 5
+    }
+  },
+  {
+    "venueAbbreviation": "NAACL",
+    "venueName": "North American Chapter of the Association for Computational Linguistics",
+    "venueType": "conference",
+    "paperCount": 5,
+    "directionRatios": [
+      {
+        "name": "LLM",
+        "count": 4,
+        "ratio": 0.8
+      },
+      {
+        "name": "NLP",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "RAG",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "RL",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Reasoning",
+        "count": 2,
+        "ratio": 0.4
+      },
+      {
+        "name": "Multimodal",
+        "count": 1,
+        "ratio": 0.2
+      }
+    ],
+    "subDirectionRatios": [
+      {
+        "name": "Reasoning Benchmark",
+        "count": 4,
+        "ratio": 0.8
+      },
+      {
+        "name": "Retrieval Augmented",
+        "count": 2,
+        "ratio": 0.4
+      }
+    ],
+    "sourceBreakdown": {
+      "OpenAlex": 5
+    },
+    "stageBreakdown": {
+      "published": 5
+    }
+  }
+]

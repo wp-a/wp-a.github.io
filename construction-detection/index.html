@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>工地安全隐患视觉检测工作台 | WPIRONMAN</title>
+  <meta name="description" content="面向施工现场安全巡检的视觉语言模型工作台：支持 15 类国标安全隐患检测、自定义巡检提示词与离线演示场景预览。">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="../css/local-fonts.css?v=20261204-ui-upgrade">
+  <link rel="stylesheet" href="../css/fa-subset.css?v=20261204-ui-upgrade">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --bg-elev: #111a2e;
+      --surface: rgba(17, 26, 46, 0.86);
+      --surface-strong: #17233b;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, 0.18);
+      --line-strong: rgba(148, 163, 184, 0.32);
+      --accent: #3b82f6;
+      --accent-bright: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: "WPSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: "WPMono", "SFMono-Regular", Consolas, monospace;
+      --font-serif: "WPSerif", Georgia, serif;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      line-height: 1.6;
+      background:
+        radial-gradient(900px 420px at 88% -8%, rgba(59, 130, 246, 0.18), transparent 62%),
+        radial-gradient(640px 340px at 6% 18%, rgba(245, 158, 11, 0.08), transparent 60%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, auto, 56px 56px, 56px 56px, auto;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Top Shell Navigation */
+    .shell-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 18, 32, 0.86);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    .shell-nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1320px;
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .shell-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .shell-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .shell-brand__mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .shell-breadcrumb a:hover {
+      color: var(--accent-bright);
+    }
+
+    .shell-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .shell-links a {
+      padding: 6px 2px;
+      white-space: nowrap;
+      transition: color 180ms var(--ease);
+    }
+
+    .shell-links a:hover,
+    .shell-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    /* Main Container */
+    .workspace {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .hero__lead {
+      max-width: 66ch;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Inline Session Key Bar */
+    .key-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    .key-bar__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-pill.is-ready {
+      background: var(--ok-soft);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .key-bar__note {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .key-bar__form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .key-input {
+      width: min(290px, 68vw);
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.85);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .key-input:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    /* Two-column Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.35);
+    }
+
+    .panel + .panel {
+      margin-top: 20px;
+    }
+
+    .panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel__title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .panel__title i {
+      color: var(--accent-bright);
+    }
+
+    .panel__badge {
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Upload & Preview Stage */
+    .upload-area {
+      display: grid;
+      place-items: center;
+      gap: 10px;
+      min-height: 270px;
+      padding: 36px 20px;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: var(--radius-md);
+      background: rgba(11, 18, 32, 0.56);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+
+    .upload-area:hover,
+    .upload-area.dragover {
+      border-color: var(--accent-bright);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .upload-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      font-size: 1.35rem;
+    }
+
+    .upload-text {
+      color: #f8fafc;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .upload-hint {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .image-preview {
+      display: none;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #060a14;
+    }
+
+    .image-preview img {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+    }
+
+    .preview-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.84);
+      border: 1px solid var(--line);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      background: rgba(11, 18, 32, 0.82);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .remove-btn:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Demo Scenarios Strip */
+    .demo-strip {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .demo-strip__label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.65);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .demo-card:hover,
+    .demo-card.is-active {
+      border-color: var(--accent-bright);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .demo-card strong {
+      font-size: 0.86rem;
+      color: #f8fafc;
+    }
+
+    .demo-card span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Model Spec Card */
+    .model-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(59, 130, 246, 0.34);
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+    }
+
+    .model-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .model-card p {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .model-chip {
+      flex: 0 0 auto;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.7);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Hazard Checklist */
+    .hazard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.6);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-bright);
+      color: #f8fafc;
+      background: var(--accent-soft);
+    }
+
+    .hazard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .hazard-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.52);
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .hazard-item:hover {
+      border-color: var(--line-strong);
+    }
+
+    .hazard-item.selected {
+      border-color: rgba(96, 165, 250, 0.42);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .hazard-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .hazard-text {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .custom-prompt {
+      width: 100%;
+      min-height: 84px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.65);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+
+    .custom-prompt:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms var(--ease), background 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.34);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      border-color: var(--line-strong);
+      background: rgba(11, 18, 32, 0.65);
+      color: #cbd5e1;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-bright);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 14px;
+      font-size: 0.84rem;
+    }
+
+    /* Loading & Results */
+    .loading {
+      display: none;
+      margin-top: 20px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .loading-spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 12px;
+      border: 3px solid rgba(148, 163, 184, 0.22);
+      border-top-color: var(--accent-bright);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .results {
+      display: none;
+      margin-top: 20px;
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .results__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .results__head h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .results-content {
+      padding: 20px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    .report-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .report-row {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.62);
+    }
+
+    .report-row__label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      max-width: min(360px, calc(100vw - 40px));
+      padding: 11px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: #17233b;
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success { border-color: rgba(16, 185, 129, 0.45); }
+    .toast.error { border-color: rgba(239, 68, 68, 0.5); }
+    .toast.warning { border-color: rgba(245, 158, 11, 0.5); }
+
+    @media (max-width: 960px) {
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell-nav__inner {
+        padding: 0 16px;
+      }
+
+      .shell-links {
+        gap: 12px;
+        font-size: 0.82rem;
+      }
+
+      .workspace {
+        padding: 20px 16px 56px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell-nav">
+    <div class="shell-nav__inner">
+      <div class="shell-breadcrumb">
+        <a class="shell-brand" href="/">
+          <span class="shell-brand__mark">WP</span>
+          <span>WPIRONMAN</span>
+        </a>
+        <span>/</span>
+        <a href="/projects/">项目</a>
+        <span>/</span>
+        <span>工地检测</span>
+      </div>
+      <nav class="shell-links" aria-label="站点导航">
+        <a href="/">博客</a>
+        <a href="/projects/">项目主页</a>
+        <a href="/skills/">Skills</a>
+        <a href="/academic/">学术主页</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="hero">
+      <div>
+        <p class="hero__eyebrow"><i class="fas fa-search" aria-hidden="true"></i> Vision / Construction Safety</p>
+        <h1>工地安全隐患视觉检测工作台</h1>
+        <p class="hero__lead">基于多模态视觉语言模型（Qwen2.5-VL-32B），针对 15 类施工现场国标安全隐患进行自动巡检与整改建议生成。无 API 密钥时可直接点击下方示例场景预览检测效果。</p>
+      </div>
+    </section>
+
+    <section class="key-bar" aria-label="会话 API 密钥配置">
+      <div class="key-bar__status">
+        <span class="status-pill" id="apiStatusPill">演示模式</span>
+        <span class="key-bar__note" id="apiStatusNote">密钥仅保存在当前标签页会话（sessionStorage），关闭即清，不会持久化。</span>
+      </div>
+      <div class="key-bar__form">
+        <input type="password" class="key-input" id="apiKeyInput" placeholder="输入硅基流动 API Key（可选）" autocomplete="off">
+        <button type="button" class="btn btn-ghost btn-sm" id="saveKeyBtn">保存密钥</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearKeyBtn">清除</button>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <!-- Left: Image Stage & Results -->
+      <div>
+        <section class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title"><i class="fas fa-layer-group" aria-hidden="true"></i> 巡检影像输入</h2>
+            <span class="panel__badge" id="imageModeBadge">等待图像</span>
+          </div>
+
+          <div class="upload-area" id="uploadArea" role="button" tabindex="0" aria-label="点击或拖拽上传工地图片">
+            <div class="upload-icon"><i class="fas fa-search" aria-hidden="true"></i></div>
+            <div class="upload-text">点击或拖拽上传施工现场图片</div>
+            <div class="upload-hint">支持 JPG、PNG、WEBP，自动压缩至 1200px 宽，最大 10MB</div>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" style="display: none;">
+
+          <div class="image-preview" id="imagePreview">
+            <img id="previewImg" alt="工地巡检预览图">
+            <span class="preview-tag" id="previewTag">已载入</span>
+            <button type="button" class="remove-btn" id="removeBtn" aria-label="移除图片">×</button>
+          </div>
+
+          <div class="demo-strip">
+            <div class="demo-strip__label">
+              <span>离线示例场景（无需 API 密钥，一键体验检测报告）</span>
+              <span>3 个典型案例</span>
+            </div>
+            <div class="demo-grid" id="demoGrid">
+              <button type="button" class="demo-card" data-demo="harness">
+                <strong>高处作业防护</strong>
+                <span>安全带缺失 + 临边栏杆缺口</span>
+              </button>
+              <button type="button" class="demo-card" data-demo="electrical">
+                <strong>临时用电配电箱</strong>
+                <span>箱门未锁闭 + 电缆拖地敷设</span>
+              </button>
+              <button type="button" class="demo-card" data-demo="fire">
+                <strong>消防与穿戴规范</strong>
+                <span>未穿反光背心 + 灭火器缺失</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="loading" id="loading" aria-live="polite">
+          <div class="loading-spinner"></div>
+          <p>视觉模型正在逐项排查隐患，请稍候...</p>
+        </div>
+
+        <section class="results" id="results" aria-live="polite">
+          <div class="results__head">
+            <h2 id="resultsTitle">安全巡检报告</h2>
+            <span class="panel__badge" id="resultsBadge">STRUCTURED OUTPUT</span>
+          </div>
+          <div class="results-content" id="resultsContent"></div>
+        </section>
+      </div>
+
+      <!-- Right: Model, Hazard Checklist & Controls -->
+      <div>
+        <section class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title"><i class="fas fa-terminal" aria-hidden="true"></i> 推理引擎</h2>
+            <span class="panel__badge">SiliconFlow</span>
+          </div>
+          <div class="model-card">
+            <div>
+              <h3>通义千问 Qwen2.5-VL-32B</h3>
+              <p>多模态视觉理解模型，适配中文施工规范与细节目标识别</p>
+            </div>
+            <span class="model-chip">VLM-32B</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title"><i class="fas fa-book-open" aria-hidden="true"></i> 隐患检测清单</h2>
+            <span class="panel__badge" id="hazardCounter">15 / 15</span>
+          </div>
+
+          <div class="hazard-controls">
+            <button type="button" class="chip-btn" onclick="selectAllHazards()">全选 (15)</button>
+            <button type="button" class="chip-btn" onclick="selectHighRiskHazards()">高频重点 (5)</button>
+            <button type="button" class="chip-btn" onclick="clearAllHazards()">清空</button>
+          </div>
+
+          <div class="hazard-grid" id="hazardGrid">
+            <label class="hazard-item selected"><input type="checkbox" value="1" checked><span class="hazard-text">1. 未按规定穿戴反光安全服</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="2" checked><span class="hazard-text">2. 高处作业未正确使用安全带</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="3" checked><span class="hazard-text">3. 配电箱未及时锁闭</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="4" checked><span class="hazard-text">4. 未按规定配置灭火器、消防设施等</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="5" checked><span class="hazard-text">5. 现场防护栏等安全防护设施缺失、破损或设置不规范</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="6" checked><span class="hazard-text">6. 设备安全防护设施、装置缺失或失效</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="7" checked><span class="hazard-text">7. 起重吊装设备钢丝绳磨损、断丝严重，搭接长度不足</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="8" checked><span class="hazard-text">8. 汽车吊、随车吊、泵车支腿未全部伸出、未垫枕木进行作业</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="9" checked><span class="hazard-text">9. 基坑支护措施不到位</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="10" checked><span class="hazard-text">10. 灭火器未按规定要求放置</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="11" checked><span class="hazard-text">11. 未按规定设置接地线或接地不良</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="12" checked><span class="hazard-text">12. 安全警示标志标识缺失或设置不规范</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="13" checked><span class="hazard-text">13. 灭火器压力不足，灭火器、消防设施等未按规定进行检查、维护</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="14" checked><span class="hazard-text">14. 不符合“三级配电两级漏电保护、一机一闸一漏一箱”要求</span></label>
+            <label class="hazard-item selected"><input type="checkbox" value="15" checked><span class="hazard-text">15. 电缆外皮破损或敷设不规范</span></label>
+          </div>
+
+          <textarea class="custom-prompt" id="customPrompt" placeholder="补充巡检要求（可选），例如：重点复核脚手架连墙件与临边防护高度..."></textarea>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="detectBtn" disabled>开始隐患检测</button>
+            <button type="button" class="btn btn-ghost" onclick="clearAll()">重置</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/siliconflow-client.js"></script>
+  <script>
+    const DEMO_SCENARIOS = {
+      harness: {
+        title: '高处作业临边防护巡检（离线演示）',
+        tag: 'DEMO · HIGH-ALTITUDE',
+        hazard: '2. 高处作业未正确使用安全带 / 5. 现场防护栏缺失或设置不规范',
+        severity: '高风险 · 需立即停工整改',
+        observation: '画面中部脚手架二层平台处，作业人员位于距地面约 4.8m 的临边位置作业，未见双钩安全带系挂于上方可靠锚点；右侧防护立杆之间缺少中横杆与踢脚板，存在高处坠落风险。',
+        remediation: '1. 立即暂停该临边点位作业，督促作业人员规范佩戴五点式安全带并“高挂低用”；\n2. 补齐 1.2m 防护栏杆中横杆及 180mm 踢脚板，并加挂密目安全立网；\n3. 现场安全员复核验收签字后方可恢复施工。',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><rect width="960" height="540" fill="#0f172a"/><g stroke="#334155" stroke-width="2"><line x1="0" y1="390" x2="960" y2="390"/><line x1="120" y1="120" x2="120" y2="470"/><line x1="480" y1="120" x2="480" y2="470"/><line x1="840" y1="120" x2="840" y2="470"/><line x1="120" y1="220" x2="840" y2="220"/><line x1="120" y1="340" x2="840" y2="340"/></g><rect x="120" y="340" width="720" height="16" fill="#475569"/><circle cx="340" cy="236" r="22" fill="#f59e0b"/><rect x="318" y="262" width="44" height="76" rx="8" fill="#64748b"/><rect x="285" y="196" width="110" height="156" rx="6" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="3" stroke-dasharray="8 6"/><rect x="285" y="164" width="218" height="28" rx="4" fill="#ef4444"/><text x="295" y="183" fill="#fff" font-size="14" font-family="sans-serif" font-weight="700">#2 高处作业未系安全带 (0.94)</text><rect x="520" y="232" width="290" height="108" rx="6" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/><rect x="520" y="200" width="228" height="28" rx="4" fill="#d97706"/><text x="530" y="219" fill="#fff" font-size="14" font-family="sans-serif" font-weight="700">#5 临边护栏中横杆缺失 (0.91)</text><text x="28" y="42" fill="#94a3b8" font-size="15" font-family="monospace">CAM-04 · SCAFFOLD LEVEL 2 · DEMO ANNOTATED FRAME</text></svg>`
+      },
+      electrical: {
+        title: '临时用电配电箱巡检（离线演示）',
+        tag: 'DEMO · ELECTRICAL',
+        hazard: '3. 配电箱未及时锁闭 / 15. 电缆外皮破损或敷设不规范',
+        severity: '中高风险 · 限期当日整改',
+        observation: '现场二级分配电箱箱门处于敞开状态，未落实“人离门锁”与防雨措施；底部引出动力电缆直接拖地穿越积水与材料堆放通道，未架空或穿管保护。',
+        remediation: '1. 立即检查漏电保护器动作电流并锁闭配电箱门，张贴电工巡检责任牌；\n2. 将拖地电缆改用绝缘子架空敷设（高度≥2.5m）或穿镀锌钢管过路保护；\n3. 排查箱内是否严格执行“一机一闸一漏一箱”。',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><rect width="960" height="540" fill="#0f172a"/><rect x="180" y="130" width="210" height="250" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="3"/><rect x="390" y="130" width="90" height="250" fill="#334155" opacity="0.65"/><rect x="210" y="165" width="150" height="170" fill="#0b1220" stroke="#475569" stroke-width="2"/><path d="M 285 380 C 285 450, 560 430, 820 465" fill="none" stroke="#38bdf8" stroke-width="6"/><rect x="166" y="116" width="328" height="278" rx="6" fill="rgba(239,68,68,0.12)" stroke="#ef4444" stroke-width="3" stroke-dasharray="8 6"/><rect x="166" y="84" width="224" height="28" rx="4" fill="#ef4444"/><text x="176" y="103" fill="#fff" font-size="14" font-family="sans-serif" font-weight="700">#3 配电箱箱门敞开未锁闭 (0.96)</text><rect x="460" y="405" width="380" height="84" rx="6" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/><rect x="460" y="373" width="244" height="28" rx="4" fill="#d97706"/><text x="470" y="392" fill="#fff" font-size="14" font-family="sans-serif" font-weight="700">#15 电缆拖地敷设无护管 (0.89)</text><text x="28" y="42" fill="#94a3b8" font-size="15" font-family="monospace">CAM-09 · TEMP POWER ZONE B · DEMO ANNOTATED FRAME</text></svg>`
+      },
+      fire: {
+        title: '动火区穿戴与消防设施巡检（离线演示）',
+        tag: 'DEMO · PPE & FIRE',
+        hazard: '1. 未按规定穿戴反光安全服 / 4. 未按规定配置灭火器与消防设施',
+        severity: '中风险 · 现场整改复查',
+        observation: '材料加工及动火作业区附近可见人员未穿戴反光安全背心，且动火点 5m 半径内消防器材架为空置状态，未配置两具及以上有效干粉灭火器。',
+        remediation: '1. 作业人员立即规范穿戴高可视反光安全服及安全帽；\n2. 动火区立即补配 2 具压力正常的 4kg 以上 ABC 干粉灭火器并落实看火人；\n3. 补充动火审批单及安全警示标识牌。',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><rect width="960" height="540" fill="#0f172a"/><rect x="80" y="390" width="800" height="12" fill="#334155"/><circle cx="290" cy="215" r="24" fill="#eab308"/><rect x="262" y="246" width="56" height="106" rx="10" fill="#475569"/><rect x="610" y="240" width="140" height="150" rx="6" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6 6"/><rect x="234" y="176" width="112" height="196" rx="6" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/><rect x="234" y="144" width="210" height="28" rx="4" fill="#d97706"/><text x="244" y="163" fill="#fff" font-size="14" font-family="sans-serif" font-weight="700">#1 未穿戴反光安全服 (0.92)</text><rect x="596" y="226" width="168" height="176" rx="6" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="3" stroke-dasharray="8 6"/><rect x="596" y="194" width="216" height="28" rx="4" fill="#ef4444"/><text x="606" y="213" fill="#fff" font-size="14" font-family="sans-serif" font-weight="700">#4 动火区灭火器缺失 (0.93)</text><text x="28" y="42" fill="#94a3b8" font-size="15" font-family="monospace">CAM-12 · HOT-WORK BAY · DEMO ANNOTATED FRAME</text></svg>`
+      }
+    };
+
+    class ConstructionDetector {
+      constructor() {
+        this.currentImage = null;
+        this.activeDemoKey = null;
+        this.apiClient = new SiliconFlowClient();
+        this.init();
+      }
+
+      init() {
+        this.setupEventListeners();
+        this.setupDragAndDrop();
+        this.restoreSessionKey();
+        this.updateHazardSelection();
+        this.updateDetectButton();
+      }
+
+      restoreSessionKey() {
+        const storedKey = sessionStorage.getItem('siliconflow_api_key');
+        if (storedKey) {
+          this.apiClient.setApiKey(storedKey);
+          document.getElementById('apiKeyInput').value = storedKey;
+        }
+        this.syncKeyStatus();
+      }
+
+      syncKeyStatus() {
+        const hasKey = Boolean(sessionStorage.getItem('siliconflow_api_key'));
+        const pill = document.getElementById('apiStatusPill');
+        const note = document.getElementById('apiStatusNote');
+        if (hasKey) {
+          pill.textContent = '会话密钥已就绪';
+          pill.classList.add('is-ready');
+          note.textContent = '已连接硅基流动 Qwen2.5-VL-32B（密钥仅存当前会话，关闭标签页即自动清除）。';
+        } else {
+          pill.textContent = '演示模式';
+          pill.classList.remove('is-ready');
+          note.textContent = '未配置 API Key 时可直接体验离线示例；配置后即可对任意上传图片实时分析。';
+        }
+      }
+
+      saveApiKey() {
+        const value = document.getElementById('apiKeyInput').value.trim();
+        if (!value) {
+          this.showNotification('请先输入有效的硅基流动 API Key', 'warning');
+          return;
+        }
+        sessionStorage.setItem('siliconflow_api_key', value);
+        this.apiClient.setApiKey(value);
+        this.syncKeyStatus();
+        this.showNotification('API 密钥已保存至当前会话', 'success');
+      }
+
+      clearApiKey() {
+        sessionStorage.removeItem('siliconflow_api_key');
+        this.apiClient.setApiKey('');
+        document.getElementById('apiKeyInput').value = '';
+        this.syncKeyStatus();
+        this.showNotification('已清除当前会话 API 密钥', 'warning');
+      }
+
+      setupEventListeners() {
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInput.click();
+          }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files[0]) this.handleFile(e.target.files[0]);
+        });
+
+        document.getElementById('removeBtn').addEventListener('click', () => this.removeImage());
+        document.getElementById('saveKeyBtn').addEventListener('click', () => this.saveApiKey());
+        document.getElementById('clearKeyBtn').addEventListener('click', () => this.clearApiKey());
+        document.getElementById('detectBtn').addEventListener('click', () => this.startDetection());
+
+        document.querySelectorAll('.hazard-item input').forEach((checkbox) => {
+          checkbox.addEventListener('change', () => {
+            this.updateHazardSelection();
+            this.updateDetectButton();
+          });
+        });
+
+        document.querySelectorAll('[data-demo]').forEach((btn) => {
+          btn.addEventListener('click', () => this.loadDemo(btn.dataset.demo));
+        });
+      }
+
+      setupDragAndDrop() {
+        const uploadArea = document.getElementById('uploadArea');
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach((ev) => {
+          uploadArea.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
+        });
+        ['dragenter', 'dragover'].forEach((ev) => {
+          uploadArea.addEventListener(ev, () => uploadArea.classList.add('dragover'), false);
+        });
+        ['dragleave', 'drop'].forEach((ev) => {
+          uploadArea.addEventListener(ev, () => uploadArea.classList.remove('dragover'), false);
+        });
+        uploadArea.addEventListener('drop', (e) => {
+          if (e.dataTransfer.files[0]) this.handleFile(e.dataTransfer.files[0]);
+        }, false);
+      }
+
+      loadDemo(key) {
+        const demo = DEMO_SCENARIOS[key];
+        if (!demo) return;
+        this.activeDemoKey = key;
+        this.currentImage = null;
+        document.querySelectorAll('[data-demo]').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.demo === key);
+        });
+        const img = document.getElementById('previewImg');
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(demo.svg);
+        document.getElementById('previewTag').textContent = demo.tag;
+        document.getElementById('imageModeBadge').textContent = '离线示例';
+        document.getElementById('imagePreview').style.display = 'block';
+        document.getElementById('uploadArea').style.display = 'none';
+        this.updateDetectButton();
+        this.renderStructuredDemoReport(demo);
+      }
+
+      renderStructuredDemoReport(demo) {
+        const results = document.getElementById('results');
+        const content = document.getElementById('resultsContent');
+        document.getElementById('resultsTitle').textContent = demo.title;
+        document.getElementById('resultsBadge').textContent = demo.severity;
+        content.innerHTML = `
+          <div class="report-grid">
+            <div class="report-row">
+              <span class="report-row__label">隐患类别</span>
+              <div>${demo.hazard}</div>
+            </div>
+            <div class="report-row">
+              <span class="report-row__label">现场观测</span>
+              <div>${demo.observation}</div>
+            </div>
+            <div class="report-row">
+              <span class="report-row__label">整改建议</span>
+              <div>${demo.remediation.replace(/\n/g, '<br>')}</div>
+            </div>
+          </div>
+        `;
+        results.style.display = 'block';
+      }
+
+      async handleFile(file) {
+        if (!file.type.startsWith('image/')) {
+          this.showNotification('请选择 JPG、PNG 或 WEBP 图片文件', 'error');
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          this.showNotification('图片大小不能超过 10MB', 'error');
+          return;
+        }
+        try {
+          const compressed = await this.compressImage(file);
+          this.activeDemoKey = null;
+          this.currentImage = compressed;
+          document.querySelectorAll('[data-demo]').forEach((b) => b.classList.remove('is-active'));
+          const img = document.getElementById('previewImg');
+          img.src = URL.createObjectURL(compressed);
+          document.getElementById('previewTag').textContent = `${file.name} · ${(compressed.size / 1024).toFixed(0)} KB`;
+          document.getElementById('imageModeBadge').textContent = '待检测图像';
+          document.getElementById('imagePreview').style.display = 'block';
+          document.getElementById('uploadArea').style.display = 'none';
+          this.hideResults();
+          this.updateDetectButton();
+          this.showNotification('图片已就绪，点击「开始隐患检测」即可分析', 'success');
+        } catch (err) {
+          console.error(err);
+          this.showNotification('图片压缩失败，请重试', 'error');
+        }
+      }
+
+      compressImage(file, maxWidth = 1200, quality = 0.82) {
+        return new Promise((resolve) => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxWidth / img.width, maxWidth / img.height);
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(resolve, 'image/jpeg', quality);
+          };
+          img.src = URL.createObjectURL(file);
+        });
+      }
+
+      removeImage() {
+        this.currentImage = null;
+        this.activeDemoKey = null;
+        document.querySelectorAll('[data-demo]').forEach((b) => b.classList.remove('is-active'));
+        document.getElementById('imagePreview').style.display = 'none';
+        document.getElementById('uploadArea').style.display = 'grid';
+        document.getElementById('fileInput').value = '';
+        document.getElementById('imageModeBadge').textContent = '等待图像';
+        this.hideResults();
+        this.updateDetectButton();
+      }
+
+      updateHazardSelection() {
+        let count = 0;
+        document.querySelectorAll('.hazard-item').forEach((item) => {
+          const checked = item.querySelector('input').checked;
+          item.classList.toggle('selected', checked);
+          if (checked) count += 1;
+        });
+        document.getElementById('hazardCounter').textContent = `${count} / 15`;
+      }
+
+      updateDetectButton() {
+        const btn = document.getElementById('detectBtn');
+        const selected = document.querySelectorAll('.hazard-item input:checked').length > 0;
+        if (this.activeDemoKey) {
+          btn.disabled = false;
+          btn.textContent = '刷新离线演示报告';
+          return;
+        }
+        btn.textContent = '开始隐患检测';
+        btn.disabled = !(this.currentImage && selected);
+      }
+
+      async startDetection() {
+        if (this.activeDemoKey) {
+          this.renderStructuredDemoReport(DEMO_SCENARIOS[this.activeDemoKey]);
+          document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        if (!this.currentImage) return;
+        const storedKey = sessionStorage.getItem('siliconflow_api_key');
+        if (!storedKey) {
+          this.showNotification('请先在上方输入硅基流动 API Key，或点击左侧离线示例体验', 'warning');
+          document.getElementById('apiKeyInput').focus();
+          return;
+        }
+        this.apiClient.setApiKey(storedKey);
+        this.showLoading(true);
+        this.hideResults();
+
+        try {
+          const imageBase64 = await this.fileToBase64(this.currentImage);
+          const selectedHazards = Array.from(document.querySelectorAll('.hazard-item input:checked')).map((cb) => cb.value);
+          const customPrompt = document.getElementById('customPrompt').value.trim();
+          const prompt = this.buildPrompt(selectedHazards, customPrompt);
+
+          const result = await this.apiClient.callAPI({
+            image: imageBase64,
+            prompt,
+            model: 'Qwen/Qwen2.5-VL-32B-Instruct',
+            config: { temperature: 0.3, maxOutputTokens: 2000 }
+          });
+
+          this.showResults(result.result || result);
+          this.showNotification('安全巡检分析完成', 'success');
+        } catch (error) {
+          console.error('检测失败:', error);
+          let msg = '检测失败，请稍后重试';
+          if (String(error.message).includes('密钥') || String(error.message).includes('401')) {
+            msg = 'API 密钥无效或已过期，请检查后重试';
+          } else if (String(error.message).includes('429')) {
+            msg = '请求过于频繁，请稍后重试';
+          } else if (String(error.message).includes('fetch')) {
+            msg = '网络连接失败，请检查网络环境';
+          }
+          this.showNotification(msg, 'error');
+        } finally {
+          this.showLoading(false);
+        }
+      }
+
+      buildPrompt(selectedHazards, customPrompt) {
+        const categories = [
+          '1. 未按规定穿戴反光安全服',
+          '2. 高处作业未正确使用安全带',
+          '3. 配电箱未及时锁闭',
+          '4. 未按规定配置灭火器、消防设施等',
+          '5. 现场防护栏等安全防护设施缺失、破损或设置不规范',
+          '6. 设备安全防护设施、装置缺失或失效',
+          '7. 起重吊装设备钢丝绳磨损、断丝严重，搭接长度不足',
+          '8. 汽车吊、随车吊、泵车支腿未全部伸出、未垫枕木进行作业',
+          '9. 基坑支护措施不到位',
+          '10. 灭火器未按规定要求放置',
+          '11. 未按规定设置接地线或接地不良',
+          '12. 安全警示标志标识缺失或设置不规范',
+          '13. 灭火器压力不足，灭火器、消防设施等未按规定进行检查、维护',
+          '14. 不符合“三级配电两级漏电保护、一机一闸一漏一箱”要求',
+          '15. 电缆外皮破损或敷设不规范'
+        ];
+        const chosen = selectedHazards.map((n) => categories[Number(n) - 1]).filter(Boolean);
+        return `作为专业的工地安全隐患检查员，请分析这张工地图片，重点检测以下类别：\n\n【重点检测类别】：\n${chosen.join('\n')}\n${customPrompt ? `\n【特别关注事项】：${customPrompt}\n` : ''}\n请按以下格式输出：\n## 检测结果\n**隐患类别：** [选择最匹配的类别]\n**隐患描述：** [客观描述观察到的具体违规行为]\n**整改建议：** [提供可操作的整改措施与预防建议]`;
+      }
+
+      fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(',')[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      showLoading(show) {
+        document.getElementById('loading').style.display = show ? 'block' : 'none';
+      }
+
+      showResults(content) {
+        const results = document.getElementById('results');
+        const resultsContent = document.getElementById('resultsContent');
+        document.getElementById('resultsTitle').textContent = 'AI 实时巡检报告';
+        document.getElementById('resultsBadge').textContent = 'Qwen2.5-VL-32B';
+        const safeText = String(content)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br>');
+        resultsContent.innerHTML = safeText;
+        results.style.display = 'block';
+        results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      hideResults() {
+        document.getElementById('results').style.display = 'none';
+      }
+
+      showNotification(message, type) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type || ''}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 260);
+        }, 3200);
+      }
+    }
+
+    function selectAllHazards() {
+      document.querySelectorAll('.hazard-item input').forEach((cb) => { cb.checked = true; });
+      detector.updateHazardSelection();
+      detector.updateDetectButton();
+    }
+
+    function selectHighRiskHazards() {
+      const high = new Set(['1', '2', '3', '5', '15']);
+      document.querySelectorAll('.hazard-item input').forEach((cb) => { cb.checked = high.has(cb.value); });
+      detector.updateHazardSelection();
+      detector.updateDetectButton();
+    }
+
+    function clearAllHazards() {
+      document.querySelectorAll('.hazard-item input').forEach((cb) => { cb.checked = false; });
+      detector.updateHazardSelection();
+      detector.updateDetectButton();
+    }
+
+    function clearAll() {
+      detector.removeImage();
+      selectAllHazards();
+      document.getElementById('customPrompt').value = '';
+    }
+
+    let detector;
+    document.addEventListener('DOMContentLoaded', () => {
+      detector = new ConstructionDetector();
+    });
+  </script>
+</body>
+</html>
